@@ -1,0 +1,170 @@
+/* Camada institucional Cara Core Informatica — vitrine Reino OIDC.
+   Padrao comum de topo e rodape nas tres vitrines educacionais (ETE, Reino
+   OIDC, Circuito Ferradura): geometria identica, cor propria do produto.
+   Os tokens cc-i-* de base vem de caracore-institutional-components.css;
+   este arquivo define a geometria, o acento e a variante escura.
+   Nao altera links de download, versoes, tamanhos, hashes nem metadados SEO.
+   Carregar depois de caracore-institutional-components.css. */
+
+:root {
+  --cc-i-accent: #8a6d1f;
+}
+
+/* Cor do texto da pagina: a folha de componentes fixa body.cc-i-page com o
+   token institucional (escuro), e em 4 paginas do Reino esse valor cai sobre
+   fundo escuro do proprio produto. O alias devolve a palavra do produto quando
+   ela existe; sem ela, fica o token institucional da folha de componentes. */
+body.cc-i-page {
+  color: var(--text-primary, var(--text, var(--cc-i-text)));
+}
+
+/* Excecao nominal medida: a arena super_trunfo nao declara --text-primary nem
+   --text, tem o texto proprio na palavra gótica (#e8e0d8) sobre fundo escuro.
+   Sem esta linha o alias acima cai no token institucional e o corpo da pagina
+   fecha em 1,47:1. A chip e a banda desta pagina usam --dark, que redefiniu o
+   proprio texto no elemento, entao a faixa institucional nao muda. */
+body.super-trunfo.cc-i-page {
+  color: var(--gothic-text);
+}
+
+/* Folga para o console de telemetria da arena, que e fixo na base da janela
+   (`.telemetria-defesa`, 106 px em desktop e 161 px em celular, medidos). Sem
+   esta folga a banda institucional fica atras dele quando a pagina chega ao
+   fim. So esta pagina: as demais do Reino nao tem elemento fixo no rodape. */
+body.super-trunfo.cc-i-page {
+  padding-bottom: 110px;
+}
+@media (max-width: 639px) {
+  body.super-trunfo.cc-i-page {
+    padding-bottom: 168px;
+  }
+}
+
+/* Variante escura: aplicada na propria barra e no proprio rodape (class no
+   elemento), e nunca no <body>, para nao herdar cor de texto nas paginas
+   narrativas do Reino, que tem fundo pergaminho claro. */
+.cc-i-topbar--dark,
+.cc-i-foot--dark {
+  --cc-i-surface: #241636;
+  --cc-i-border: #3d2a56;
+  --cc-i-text: #ece4d7;
+  --cc-i-muted: #b9a8c8;
+  --cc-i-link: #d9b8ff;
+  --cc-i-accent: #d4af37;
+}
+
+/* Geometria canonica: 900 px contidos, uma linha no desktop, duas no mobile.
+   O par body.cc-i-page neutraliza o bloco de 980 px da folha de componentes
+   (mesma especificidade, cascade posterior) para que as tres vitrines fechem
+   na mesma largura e na mesma altura. O par `width` + `max-width` encosta a
+   faixa na coluna da propria pagina: o reentrance de 32 px so vale quando o
+   corpo ja nao tem padding; somando ao do produto a faixa ficava 32 px mais
+   estreita que o conteudo, medido em 24 paginas @390. */
+.cc-i-topbar,
+body.cc-i-page .cc-i-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  width: min(900px, 100%);
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  margin: 14px auto 0;
+  padding: 8px 14px;
+  border: 1px solid var(--cc-i-border);
+  border-left: 3px solid var(--cc-i-accent);
+  border-radius: 10px;
+  background: var(--cc-i-surface);
+  color: var(--cc-i-text);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.cc-i-topbar-sep {
+  color: var(--cc-i-muted);
+  user-select: none;
+}
+
+.cc-i-backlink {
+  color: var(--cc-i-link);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.cc-i-backlink:hover,
+.cc-i-backlink:focus-visible {
+  text-decoration: underline;
+}
+
+.cc-i-backlink:focus-visible {
+  outline: 2px solid var(--cc-i-link);
+  outline-offset: 2px;
+}
+
+/* Banda do rodape: autopintada com os mesmos tokens do chip do topo, porque o
+   fundo hospedeiro muda de pagina para pagina (pergaminho, vinho, gradiente)
+   e um texto secundario sobre fundo incerto nao fecha contraste AA. */
+.cc-i-foot,
+body.cc-i-page .cc-i-foot {
+  display: block;
+  width: min(900px, 100%);
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  margin: 30px auto 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--cc-i-border);
+  border-left: 3px solid var(--cc-i-accent);
+  border-radius: 10px;
+  background: var(--cc-i-surface);
+  color: var(--cc-i-muted);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* Duas linhas no rodape: assinatura com CNPJ e links canonicos. O reset
+   evita que a margem padrao do <p> estique a faixa institucional. */
+.cc-i-foot p {
+  margin: 0;
+}
+
+.cc-i-foot p + p {
+  margin-top: 6px;
+}
+
+/* Rodape em pagina clara: o secundario da camada compartilhada (#5d6f82) e o
+   roxo do produto nao casam com o pergaminho; o tom abaixo mantem a familia
+   e fecha AA sobre as claridades medidas na vitrine. */
+.cc-i-foot:not(.cc-i-foot--dark) {
+  --cc-i-muted: #5a4a66;
+}
+
+@media (max-width: 639px) {
+  .cc-i-topbar,
+  body.cc-i-page .cc-i-topbar {
+    gap: 1px 6px;
+    margin-top: 10px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+
+  .cc-i-foot,
+  body.cc-i-page .cc-i-foot {
+    margin-top: 24px;
+    padding: 10px 12px;
+  }
+}
+
+@media print {
+  .cc-i-topbar,
+  .cc-i-foot {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-i-backlink {
+    transition: none;
+  }
+}

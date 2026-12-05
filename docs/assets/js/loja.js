@@ -11,7 +11,8 @@
         if (!footer) {
             footer = document.createElement('footer');
             footer.className = 'py-4';
-            document.body.appendChild(footer);
+            var band = document.querySelector('body > .cc-i-foot');
+            if (band) { document.body.insertBefore(footer, band); } else { document.body.appendChild(footer); }
         }
         var block = document.createElement('p');
         block.className = 'mb-0 small reino-supplier';
