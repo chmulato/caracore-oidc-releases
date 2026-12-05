@@ -7,7 +7,9 @@
 (function () {
     var supplier = document.querySelector('.reino-supplier');
     if (!supplier) {
-        var footer = document.querySelector('footer');
+        // O rodape institucional da pagina e o do `body`; um `footer` aninhado
+        // no corpo (bloco de botoes) nao e lugar de linha de contato.
+        var footer = document.querySelector('body > footer') || document.querySelector('footer');
         if (!footer) {
             footer = document.createElement('footer');
             footer.className = 'py-4';
@@ -16,7 +18,7 @@
         }
         var block = document.createElement('p');
         block.className = 'mb-0 small reino-supplier';
-        block.textContent = 'Cara Core Informática · CNPJ 23.969.028/0001-37 · Campo Largo/PR · o endereço completo é informado na confirmação do atendimento · suporte@caracore.com.br · +55 41 9 9909-7797 · +55 41 9 9896-4818';
+        block.textContent = 'Atendimento: WhatsApp +55 41 9 9909-7797 · telefone +55 41 9 9896-4818 · o endereço completo é informado na confirmação do atendimento';
         (footer.querySelector('.container') || footer).appendChild(block);
         if (!footer.querySelector('a[href="politica-privacidade.html"]')) {
             var privacy = document.createElement('p');

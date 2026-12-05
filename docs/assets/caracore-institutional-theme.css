@@ -133,6 +133,14 @@ body.cc-i-page .cc-i-foot {
   margin-top: 6px;
 }
 
+/* Os links da banda ficam colados no filete porque o separador e escrito sem
+   espaco no markup e o `gap` do topo nao se aplica ao bloco em `display:block`.
+   A folga vem da margem do separador: 8 px de cada lado no desktop, 6 px no
+   reentrance estreito, para a linha de links nao picar em tres no celular. */
+.cc-i-foot-links .cc-i-topbar-sep {
+  margin: 0 8px;
+}
+
 /* Rodape em pagina clara: o secundario da camada compartilhada (#5d6f82) e o
    roxo do produto nao casam com o pergaminho; o tom abaixo mantem a familia
    e fecha AA sobre as claridades medidas na vitrine. */
@@ -153,6 +161,10 @@ body.cc-i-page .cc-i-foot {
   body.cc-i-page .cc-i-foot {
     margin-top: 24px;
     padding: 10px 12px;
+  }
+
+  .cc-i-foot-links .cc-i-topbar-sep {
+    margin: 0 6px;
   }
 }
 
