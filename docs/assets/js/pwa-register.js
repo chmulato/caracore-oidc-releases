@@ -127,11 +127,69 @@
         }
     }
 
+    /* ---------- botao de instalacao no corpo da pagina ---------- */
+
+    var installPrompt = null;
+    var pageCta = null;
+    var pageCtaHint = null;
+
+    function revealHint(text) {
+        if (!pageCtaHint) {
+            return;
+        }
+        pageCtaHint.textContent = text;
+        pageCtaHint.hidden = false;
+    }
+
+    function manualInstallText() {
+        if (isIOS() && isSafari()) {
+            return 'No iPhone: toque em Compartilhar e escolha «Adicionar a Tela de Inicio». '
+                + 'Depois abra pelo icone na tela: funciona sem internet.';
+        }
+        return 'Abra o menu do navegador e escolha «Instalar aplicativo» ou «Adicionar a tela inicial». '
+            + 'Depois abra pelo icone na tela: funciona sem internet.';
+    }
+
+    function markInstalled() {
+        if (!pageCta) {
+            return;
+        }
+        pageCta.textContent = 'Reino OIDC ja esta instalado neste aparelho';
+        pageCta.disabled = true;
+        revealHint('Abra pelo icone na tela inicial. O conteudo ja esta guardado no aparelho e abre sem internet.');
+    }
+
+    /* Paginas sem o botao no HTML (as 18 restantes) seguem so com o banner flutuante. */
+    function setupPageCta() {
+        var cta = document.getElementById('reino-pwa-cta');
+        if (!cta || cta.reinoPwaCtaReady) {
+            return;
+        }
+        cta.reinoPwaCtaReady = true;
+        pageCta = cta;
+        pageCtaHint = document.getElementById('reino-pwa-cta-hint');
+        if (isStandalone()) {
+            markInstalled();
+            return;
+        }
+        cta.addEventListener('click', function () {
+            if (installPrompt) {
+                installPrompt.prompt();
+                return;
+            }
+            revealHint(manualInstallText());
+        });
+        cta.textContent = (isIOS() && isSafari())
+            ? 'Adicionar a Tela de Inicio'
+            : 'Instalar no aparelho (abre sem internet)';
+    }
+
     /* ---------- registro do Service Worker + gatilho de instalacao ---------- */
 
     function boot() {
         setupStatusIndicator();
         setupInstallUi(null);
+        setupPageCta();
 
         var protocol = window.location.protocol;
         var secure = protocol === 'http:' || protocol === 'https:';
@@ -143,6 +201,7 @@
         window.addEventListener('beforeinstallprompt', function (event) {
             event.preventDefault();
             deferredPrompt = event;
+            installPrompt = event;
             setupInstallUi(event);
         });
 
@@ -160,6 +219,7 @@
             if (banner) {
                 banner.remove();
             }
+            markInstalled();
         });
     }
 

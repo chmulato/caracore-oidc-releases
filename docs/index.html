@@ -81,9 +81,7 @@
                         <h2 class="h4 mb-3" style="color: #2d1f4e;">Material educacional sobre <strong>OAuth 2.1 e OpenID Connect</strong> — você aprende identidade e login seguro na prática.</h2>
                         <p class="text-dark mb-4">História, glossário, mapas técnicos e <strong>aplicativo gratuito para celular e computador</strong>, que você instala e abre mesmo sem internet. As três Eras são gratuitas para estudo pessoal. A edição paga está em desenvolvimento. Quem quiser ser avisado pode escrever pelo WhatsApp, sem pagamento nesta etapa.</p>
                         <div class="d-flex flex-wrap gap-3 align-items-center">
-                            <a href="download.html" class="btn btn-success btn-lg px-4 py-3 shadow-sm fw-semibold">
-                                Baixar para Windows (Free 2.0.2)
-                            </a>
+                            <button type="button" class="btn btn-primary btn-lg px-4 py-3 shadow-sm fw-semibold" id="reino-pwa-cta">Instalar no aparelho</button>
                             <a href="https://wa.me/5541999097797?text=Ol%C3%A1.%20Quero%20ser%20avisado%20quando%20a%20edi%C3%A7%C3%A3o%20paga%20do%20Reino%20OIDC%20existir." class="btn btn-outline-success btn-lg px-4 py-3 fw-semibold" target="_blank" rel="noopener noreferrer">
                                 Avise-me
                             </a>
@@ -91,7 +89,8 @@
                                 Telegram
                             </a>
                         </div>
-                        <p class="small text-muted mt-3 mb-0"><a href="download.html">Página de download</a> com checksum e notas da release.</p>
+                        <p class="reino-pwa-cta__hint small text-muted mt-3 mb-0" id="reino-pwa-cta-hint" hidden></p>
+                        <p class="small text-muted mt-2 mb-0">Prefere abrir no computador sem instalar nada no aparelho? A <a href="download.html">Central de Downloads</a> tem o pacote da Edição Free, com checksum e notas da versão.</p>
                     </div>
                 </div>
 
