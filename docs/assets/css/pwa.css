@@ -101,3 +101,135 @@ footer {
     font-size: 1.1rem;
     line-height: 1;
 }
+
+/* ---- Contenção horizontal (todas as páginas) ----
+   border-box só vinha do Bootstrap (18 páginas) e do super-trunfo.css; o
+   explorador de imagem não carrega Bootstrap. overflow-x usa clip, e não
+   hidden, para não quebrar o position: sticky da navbar. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    overflow-x: clip;
+}
+
+img,
+video,
+svg,
+canvas,
+iframe,
+table,
+pre {
+    max-width: 100%;
+}
+
+.container,
+.container-fluid,
+.card,
+.list-group,
+.table,
+.reino-media-block {
+    min-width: 0;
+}
+
+pre {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+code,
+td,
+th,
+.btn {
+    overflow-wrap: break-word;
+}
+
+/* ---- Mobile-first: abaixo de 768px o layout empilha; acima, nada muda ---- */
+@media (max-width: 768px) {
+    .navbar-brand,
+    .nav-link,
+    .btn,
+    .list-group-item,
+    .accordion-button,
+    .navbar-toggler {
+        min-height: 44px;
+    }
+
+    .navbar-brand {
+        font-size: 1rem;
+        overflow-wrap: anywhere;
+    }
+
+    .navbar-toggler {
+        min-width: 44px;
+    }
+
+    .navbar-collapse .nav-link {
+        display: flex;
+        align-items: center;
+    }
+
+    .card-body {
+        padding: 0.875rem;
+    }
+
+    .btn {
+        padding-left: 0.9rem;
+        padding-right: 0.9rem;
+    }
+
+    .btn-group,
+    .caminho-nav-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .caminho-nav-actions .btn {
+        flex: 1 1 100%;
+    }
+
+    small,
+    .small {
+        font-size: 0.875rem;
+    }
+
+    .table {
+        font-size: 0.9375rem;
+    }
+
+    /* Banner e indicador não se sobrepõem: texto em linha cheia, botões depois. */
+    .reino-pwa-install {
+        left: 0.5rem;
+        right: 0.5rem;
+        bottom: calc(3.5rem + var(--reino-safe-bottom));
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .reino-pwa-install__text {
+        flex: 1 1 100%;
+        font-size: 0.875rem;
+    }
+
+    .reino-pwa-install__action {
+        flex: 1 1 auto;
+        min-height: 44px;
+    }
+
+    .reino-pwa-install__close {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .reino-pwa-status {
+        bottom: calc(0.5rem + var(--reino-safe-bottom));
+    }
+}
