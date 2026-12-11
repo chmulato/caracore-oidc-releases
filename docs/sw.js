@@ -6,7 +6,7 @@
  */
 'use strict';
 
-var CACHE_NAME = 'reino-oidc-pwa-v2';
+var CACHE_NAME = 'reino-oidc-pwa-v3';
 
 var SHELL_ASSETS = [
   './',

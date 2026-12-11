@@ -104,7 +104,7 @@
         }
         if (deferred) {
             var banner = buildBanner(
-                '<span class="reino-pwa-install__text">Crie o atalho do Reino OIDC neste aparelho para abrir sem internet (offline). Nao e o instalador .exe do programa Windows.</span>' +
+                '<span class="reino-pwa-install__text">Instale o Reino OIDC neste aparelho, celular ou computador, para abrir sem internet. Fica um icone na sua tela e o aplicativo funciona offline.</span>' +
                 '<button type="button" class="reino-pwa-install__action">Instalar neste aparelho (offline)</button>'
             );
             banner.querySelector('.reino-pwa-install__action').addEventListener('click', function () {
@@ -119,7 +119,7 @@
         }
         if (isIOS() && isSafari()) {
             var iosBanner = buildBanner(
-                '<span class="reino-pwa-install__text">No iPhone: toque em Compartilhar e escolha «Adicionar a Tela de Inicio» para abrir o Reino OIDC sem internet (atalho offline; nao e download de programa .exe).</span>'
+                '<span class="reino-pwa-install__text">No iPhone: toque em Compartilhar e escolha «Adicionar a Tela de Inicio» para instalar o Reino OIDC e abrir sem internet, mesmo offline.</span>'
             );
             iosBanner.querySelector('.reino-pwa-install__close').addEventListener('click', function () {
                 sessionFlagSet(INSTALL_SESSION_KEY);
