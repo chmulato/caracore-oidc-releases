@@ -6,7 +6,7 @@
  */
 'use strict';
 
-var CACHE_NAME = 'reino-oidc-pwa-v4';
+var CACHE_NAME = 'reino-oidc-pwa-v5';
 
 var SHELL_ASSETS = [
   './',
@@ -30,7 +30,7 @@ var SHELL_ASSETS = [
   './super_trunfo.html',
   './upgrade-trono.html',
   './manifest.webmanifest',
-  './assets/css/bootstrap.min.css',
+  './assets/vendor/bootstrap/css/bootstrap.min.css',
   './assets/css/pwa.css',
   './assets/css/reino-image-explorer.css',
   './assets/css/reino-responsive.css',
