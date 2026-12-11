@@ -1,0 +1,103 @@
+/* Reino OIDC v2 — ergonomia mobile e áreas seguras (notch / barra de status).
+ * Carregado após style.css e reino-responsive.css em todas as páginas.
+ */
+
+:root {
+    --reino-safe-top: env(safe-area-inset-top, 0px);
+    --reino-safe-bottom: env(safe-area-inset-bottom, 0px);
+    --reino-safe-left: env(safe-area-inset-left, 0px);
+    --reino-safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* Barra de status translúcida no modo standalone: a navbar fixa desce para
+   baixo do inset do topo em vez de ficar sob o relógio do sistema. */
+.navbar.sticky-top {
+    padding-top: calc(0.5rem + var(--reino-safe-top));
+}
+
+/* Rodapé com folga extra na base em telas com barra de gestos (iOS/Android). */
+footer {
+    padding-bottom: calc(1.5rem + var(--reino-safe-bottom));
+}
+
+/* Em modo standalone fullscreen (paisagem com notch), o conteúdo respeita
+   os insets laterais. */
+@media all and (display-mode: standalone) {
+    body {
+        padding-left: var(--reino-safe-left);
+        padding-right: var(--reino-safe-right);
+    }
+}
+
+/* Alvos de toque confortáveis já vêm de --reino-touch-min no
+   reino-responsive.css; aqui apenas garante que links do menu colapsado
+   não fiquem sob a barra inferior do sistema. */
+@media (max-width: 1199.98px) {
+    .navbar-collapse {
+        padding-bottom: var(--reino-safe-bottom);
+    }
+}
+
+/* Indicador de rede (Online / Modo Offline Local): pílula discreta no canto
+   inferior direito, acima da barra de gestos. */
+.reino-pwa-status {
+    position: fixed;
+    right: calc(0.75rem + var(--reino-safe-right));
+    bottom: calc(0.75rem + var(--reino-safe-bottom));
+    z-index: 1500;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: #fff;
+    background: #1c7c43;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.reino-pwa-status--offline {
+    background: #b02a37;
+}
+
+/* Banner de instalação: barra fina no rodapé, deslocada para não cobrir o
+   indicador de rede nem a barra de gestos. */
+.reino-pwa-install {
+    position: fixed;
+    left: calc(0.75rem + var(--reino-safe-left));
+    right: calc(0.75rem + var(--reino-safe-right));
+    bottom: calc(3rem + var(--reino-safe-bottom));
+    z-index: 1500;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 0.6rem;
+    background: #2e0854;
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.reino-pwa-install__text {
+    flex: 1 1 auto;
+    font-size: 0.875rem;
+}
+
+.reino-pwa-install__action {
+    flex: 0 0 auto;
+    padding: 0.35rem 0.9rem;
+    border: 0;
+    border-radius: 0.4rem;
+    background: #f0c419;
+    color: #2e0854;
+    font-weight: 600;
+}
+
+.reino-pwa-install__close {
+    flex: 0 0 auto;
+    padding: 0.1rem 0.5rem;
+    border: 0;
+    border-radius: 0.4rem;
+    background: transparent;
+    color: #fff;
+    font-size: 1.1rem;
+    line-height: 1;
+}
