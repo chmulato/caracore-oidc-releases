@@ -7,6 +7,13 @@
 (function () {
     'use strict';
 
+    /* Marcador de instancia: o mesmo arquivo carregado duas vezes nunca
+       duplica badge, banner ou ouvintes (idempotencia estrita no DOM). */
+    if (window.__REINO_PWA_UI__) {
+        return;
+    }
+    window.__REINO_PWA_UI__ = true;
+
     var INSTALL_SESSION_KEY = 'reino_oidc_pwa_install_hint_dismissed';
 
     function isStandalone() {
@@ -52,6 +59,9 @@
             document.addEventListener('DOMContentLoaded', setupStatusIndicator, { once: true });
             return;
         }
+        if (document.getElementById('reino-pwa-status')) {
+            return;
+        }
         var badge = document.createElement('span');
         badge.id = 'reino-pwa-status';
         badge.setAttribute('role', 'status');
@@ -89,10 +99,13 @@
         if (!document.body || isStandalone() || sessionFlag(INSTALL_SESSION_KEY)) {
             return;
         }
+        if (document.getElementById('reino-pwa-install')) {
+            return;
+        }
         if (deferred) {
             var banner = buildBanner(
-                '<span class="reino-pwa-install__text">Instale o Reino OIDC neste aparelho para usar sem internet.</span>' +
-                '<button type="button" class="reino-pwa-install__action">Instalar</button>'
+                '<span class="reino-pwa-install__text">Crie o atalho do Reino OIDC neste aparelho para abrir sem internet (offline). Nao e o instalador .exe do programa Windows.</span>' +
+                '<button type="button" class="reino-pwa-install__action">Instalar neste aparelho (offline)</button>'
             );
             banner.querySelector('.reino-pwa-install__action').addEventListener('click', function () {
                 deferred.prompt();
@@ -106,7 +119,7 @@
         }
         if (isIOS() && isSafari()) {
             var iosBanner = buildBanner(
-                '<span class="reino-pwa-install__text">No iPhone: toque em Compartilhar e escolha «Adicionar a Tela de Inicio».</span>'
+                '<span class="reino-pwa-install__text">No iPhone: toque em Compartilhar e escolha «Adicionar a Tela de Inicio» para abrir o Reino OIDC sem internet (atalho offline; nao e download de programa .exe).</span>'
             );
             iosBanner.querySelector('.reino-pwa-install__close').addEventListener('click', function () {
                 sessionFlagSet(INSTALL_SESSION_KEY);
