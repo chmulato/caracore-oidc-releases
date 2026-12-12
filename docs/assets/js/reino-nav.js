@@ -83,10 +83,10 @@
 
         if (document.body.classList.contains("cc-i-page")) {
             var list = collapse.querySelector(".navbar-nav");
-            if (list && !list.querySelector('a[href^="download.html"]')) {
+            if (list && !list.querySelector('a[href^="https://download.caracore.com.br"]')) {
                 var downloadItem = document.createElement("li");
                 downloadItem.className = "nav-item";
-                downloadItem.innerHTML = '<a class="nav-link" href="download.html#instalacao-pwa">⬇️ Download</a>';
+                downloadItem.innerHTML = '<a class="nav-link" href="https://download.caracore.com.br/download.html" target="_blank" rel="noopener">⬇️ Download</a>';
                 list.insertBefore(downloadItem, list.firstChild ? list.firstChild.nextSibling : null);
             }
             if (list && !list.querySelector('a[href="canal-feedback.html"]')) {
