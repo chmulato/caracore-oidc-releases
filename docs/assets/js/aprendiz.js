@@ -703,7 +703,7 @@ function showPathCompletion(pathData) {
             specificTitle = '⚔️ Segunda Etapa Conquistada!';
             specificMessage = `
                 <div class="alert alert-warning border-0 shadow-sm">
-                    <h5 class="alert-heading">� Excelente! Você avançou para o próximo nível!</h5>
+                    <h5 class="alert-heading">⚔️ Excelente! Você avançou para o próximo nível!</h5>
                     <p class="mb-2">Você completou com sucesso o <strong>Caminho do Aventureiro</strong> com todas as 20 perguntas randomizadas!</p>
                     <hr>
                     <p class="mb-0">🔥 <strong>Conquista desbloqueada:</strong> Conceitos Intermediários dominados!</p>

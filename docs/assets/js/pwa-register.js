@@ -186,6 +186,40 @@
 
     /* ---------- registro do Service Worker + gatilho de instalacao ---------- */
 
+    /* ---------- troca de controle do Service Worker ----------
+     * Quando um worker novo assume o controle, a pagina aberta ainda mostra
+     * o shell antigo vindo do cache. Recarregar uma unica vez por troca
+     * tira a aba da versao velha sem exigir Ctrl+F5 manual; a guarda em
+     * memoria e a janela de 10 s em sessionStorage impedem laco de reload.
+     */
+
+    var RELOAD_GUARD_KEY = 'reino-pwa-controllerchange-reload';
+    var RELOAD_GUARD_MS = 10000;
+    var reloadScheduled = false;
+
+    function reloadForNewWorker() {
+        if (reloadScheduled) {
+            return;
+        }
+        var now = Date.now();
+        var last = 0;
+        try {
+            last = parseInt(sessionStorage.getItem(RELOAD_GUARD_KEY), 10) || 0;
+        } catch (error) {
+            last = 0;
+        }
+        if (now - last < RELOAD_GUARD_MS) {
+            return;
+        }
+        reloadScheduled = true;
+        try {
+            sessionStorage.setItem(RELOAD_GUARD_KEY, String(now));
+        } catch (error) {
+            // sessionStorage indisponivel: a guarda em memoria ja segura o laco
+        }
+        window.location.reload();
+    }
+
     function boot() {
         setupStatusIndicator();
         setupInstallUi(null);
@@ -196,6 +230,8 @@
         if (!secure || !('serviceWorker' in navigator)) {
             return;
         }
+
+        navigator.serviceWorker.addEventListener('controllerchange', reloadForNewWorker);
 
         var deferredPrompt = null;
         window.addEventListener('beforeinstallprompt', function (event) {
