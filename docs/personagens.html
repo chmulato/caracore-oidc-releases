@@ -10,7 +10,6 @@
     <link rel="canonical" href="https://oidc.caracore.com.br/personagens.html">
     <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/evolution-status/evolution-status.css">
   <link rel="stylesheet" href="/assets/caracore-core-typography.css">
   <link rel="stylesheet" href="/assets/caracore-institutional-components.css">
@@ -69,7 +68,7 @@
                 </div>
 
                 <div class="row g-3 mt-1 reino-phase-grid">
-                    <div class="col-6 col-md-4">
+                    <div class="col-6 col-md-4" data-character="lady-oauth">
                         <div class="card h-100">
                             <picture>
                                 <source srcset="docs/img/personagem-lady-oauth-mobile.webp 800w, docs/img/personagem-lady-oauth.webp 1536w" sizes="(max-width: 768px) 50vw, 33vw" type="image/webp">
@@ -78,7 +77,7 @@
                             <div class="card-body py-2"><p class="small mb-0">Lady OAuth</p></div>
                         </div>
                     </div>
-                    <div class="col-6 col-md-4">
+                    <div class="col-6 col-md-4" data-character="lord-oidc">
                         <div class="card h-100">
                             <picture>
                                 <source srcset="docs/img/personagem-lord-oidc-mobile.webp 800w, docs/img/personagem-lord-oidc.webp 1536w" sizes="(max-width: 768px) 50vw, 33vw" type="image/webp">
@@ -87,7 +86,7 @@
                             <div class="card-body py-2"><p class="small mb-0">Lord OIDC</p></div>
                         </div>
                     </div>
-                    <div class="col-6 col-md-4">
+                    <div class="col-6 col-md-4" data-character="pixie-pkce">
                         <div class="card h-100">
                             <picture>
                                 <source srcset="docs/img/personagem-pixie-pkce-mobile.webp 800w, docs/img/personagem-pixie-pkce.webp 1536w" sizes="(max-width: 768px) 50vw, 33vw" type="image/webp">
@@ -96,27 +95,34 @@
                             <div class="card-body py-2"><p class="small mb-0">Pixie PKCE</p></div>
                         </div>
                     </div>
-                    <div class="col-6 col-md-4">
+                    <div class="col-6 col-md-4" data-character="alex-client">
                         <div class="card h-100">
-                            <div class="reino-media-image d-flex align-items-center justify-content-center" style="min-height: 140px; font-size: 3rem;" role="img" aria-label="Alex Client, o mensageiro confiável">🧑‍💼</div>
+                            <picture>
+                                <source srcset="docs/img/personagem-alex-client-mobile.webp 800w, docs/img/personagem-alex-client.webp 1536w" sizes="(max-width: 768px) 50vw, 33vw" type="image/webp">
+                                <img src="docs/img/personagem-alex-client.webp" srcset="docs/img/personagem-alex-client-mobile.webp 800w, docs/img/personagem-alex-client.webp 1536w" sizes="(max-width: 768px) 50vw, 33vw" class="reino-media-image" loading="lazy" decoding="async" alt="Alex Client, o mensageiro confiável, inicia o fluxo e chama as APIs" title="Alex Client - client e relying party" width="1536" height="1024">
+                            </picture>
                             <div class="card-body py-2"><p class="small mb-0">Alex Client</p></div>
                         </div>
                     </div>
-                    <div class="col-6 col-md-4">
+                    <div class="col-6 col-md-4" data-character="ida-token">
                         <div class="card h-100">
-                            <div class="reino-media-image d-flex align-items-center justify-content-center" style="min-height: 140px; font-size: 3rem;" role="img" aria-label="IDA Token, a mensageira da verdade">🪪</div>
+                            <picture>
+                                <source srcset="docs/img/personagem-ida-token-mobile.webp 800w, docs/img/personagem-ida-token.webp 1536w" sizes="(max-width: 768px) 50vw, 33vw" type="image/webp">
+                                <img src="docs/img/personagem-ida-token.webp" srcset="docs/img/personagem-ida-token-mobile.webp 800w, docs/img/personagem-ida-token.webp 1536w" sizes="(max-width: 768px) 50vw, 33vw" class="reino-media-image" loading="lazy" decoding="async" alt="IDA Token, a mensageira da verdade, carrega a identidade emitida" title="IDA Token - identidade e token" width="1536" height="1024">
+                            </picture>
                             <div class="card-body py-2"><p class="small mb-0">IDA Token</p></div>
                         </div>
                     </div>
-                    <div class="col-6 col-md-4">
+                    <div class="col-6 col-md-4" data-character="rex-token">
                         <div class="card h-100">
-                            <div class="reino-media-image d-flex align-items-center justify-content-center" style="min-height: 140px; font-size: 3rem;" role="img" aria-label="Rex Token, o renovador">♾️</div>
+                            <picture>
+                                <source srcset="docs/img/personagem-rex-token-mobile.webp 800w, docs/img/personagem-rex-token.webp 1536w" sizes="(max-width: 768px) 50vw, 33vw" type="image/webp">
+                                <img src="docs/img/personagem-rex-token.webp" srcset="docs/img/personagem-rex-token-mobile.webp 800w, docs/img/personagem-rex-token.webp 1536w" sizes="(max-width: 768px) 50vw, 33vw" class="reino-media-image" loading="lazy" decoding="async" alt="Rex Token, o renovador, troca credenciais por novos tokens" title="Rex Token - renovação" width="1536" height="1024">
+                            </picture>
                             <div class="card-body py-2"><p class="small mb-0">Rex Token</p></div>
                         </div>
                     </div>
-                        </div>
-                    </div>
-                    <div class="col-6 col-md-4">
+                    <div class="col-6 col-md-4" data-character="ace-token">
                         <div class="card h-100">
                             <picture>
                                 <source srcset="docs/img/personagem-ace-token-mobile.webp 800w, docs/img/personagem-ace-token.webp 1536w" sizes="(max-width: 768px) 50vw, 33vw" type="image/webp">
@@ -125,7 +131,7 @@
                             <div class="card-body py-2"><p class="small mb-0">Ace Token</p></div>
                         </div>
                     </div>
-                    <div class="col-6 col-md-4">
+                    <div class="col-6 col-md-4" data-character="seraph-resource">
                         <div class="card h-100">
                             <picture>
                                 <source srcset="docs/img/personagem-seraph-resource-mobile.webp 800w, docs/img/personagem-seraph-resource.webp 1536w" sizes="(max-width: 768px) 50vw, 33vw" type="image/webp">
@@ -134,7 +140,7 @@
                             <div class="card-body py-2"><p class="small mb-0">Seraph Resource</p></div>
                         </div>
                     </div>
-                    <div class="col-6 col-md-4">
+                    <div class="col-6 col-md-4" data-character="devia">
                         <div class="card h-100">
                             <picture>
                                 <source srcset="docs/img/personagem-devia-integradora-suprema-mobile.webp 800w, docs/img/personagem-devia-integradora-suprema.webp 1536w" sizes="(max-width: 768px) 50vw, 33vw" type="image/webp">
@@ -146,7 +152,7 @@
                 </div>
 
                 <div class="accordion mt-5" id="accordionPersonagens">
-                    <div class="accordion-item">
+                    <div class="accordion-item" data-character="lady-oauth">
                         <h2 class="accordion-header" id="headingOne">
                             <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
                                 <strong class="font-weight-bold">Lady OAuth — A Guardiã das Portas</strong>
@@ -165,7 +171,7 @@
                         </div>
                     </div>
 
-                    <div class="accordion-item">
+                    <div class="accordion-item" data-character="lord-oidc">
                         <h2 class="accordion-header" id="headingTwo">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
                                 <strong class="font-weight-bold">Lord OIDC — O Mago da Identidade</strong>
@@ -183,7 +189,7 @@
                         </div>
                     </div>
 
-                    <div class="accordion-item">
+                    <div class="accordion-item" data-character="alex-client">
                         <h2 class="accordion-header" id="headingThree">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
                                 <strong class="font-weight-bold">Alex Client — O Mensageiro Confiável</strong>
@@ -201,7 +207,7 @@
                         </div>
                     </div>
 
-                    <div class="accordion-item">
+                    <div class="accordion-item" data-character="pixie-pkce">
                         <h2 class="accordion-header" id="headingFour">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
                                 <strong class="font-weight-bold">Pixie PKCE — A Guardiã dos Códigos Secretos</strong>
@@ -219,7 +225,7 @@
                         </div>
                     </div>
 
-                    <div class="accordion-item">
+                    <div class="accordion-item" data-character="ida-token">
                         <h2 class="accordion-header" id="headingFive">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
                                 <strong class="font-weight-bold">IDA Token — A Mensageira da Verdade</strong>
@@ -237,7 +243,7 @@
                         </div>
                     </div>
 
-                    <div class="accordion-item">
+                    <div class="accordion-item" data-character="ace-token">
                         <h2 class="accordion-header" id="headingSix">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
                                 <strong>Ace Token — O Guerreiro das Permissões</strong>
@@ -255,7 +261,7 @@
                         </div>
                     </div>
 
-                    <div class="accordion-item">
+                    <div class="accordion-item" data-character="rex-token">
                         <h2 class="accordion-header" id="headingSeven">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
                                 <strong class="font-weight-bold">Rex Token — O Renovador Eterno</strong>
@@ -280,7 +286,7 @@
                         </div>
                     </div>
 
-                    <div class="accordion-item">
+                    <div class="accordion-item" data-character="seraph-resource">
                         <h2 class="accordion-header" id="headingEight">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEight" aria-expanded="false" aria-controls="collapseEight">
                                 <strong>Seraph Resource — O Guardião dos Dados</strong>
@@ -298,7 +304,7 @@
                         </div>
                     </div>
 
-                    <div class="accordion-item">
+                    <div class="accordion-item" data-character="devia">
                         <h2 class="accordion-header" id="headingNine">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNine" aria-expanded="false" aria-controls="collapseNine">
                                 <strong class="font-weight-bold">Devia — A Aprendiz de Integradora</strong>
