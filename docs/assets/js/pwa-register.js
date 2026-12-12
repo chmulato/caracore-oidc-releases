@@ -133,6 +133,31 @@
     var pageCta = null;
     var pageCtaHint = null;
 
+    /* Gancho publico: o item Download do menu dispara a instalacao local
+       quando o navegador guardou o beforeinstallprompt; sem ele o clique
+       segue para a secao #instalacao-pwa, que traz as instrucoes de fallback. */
+    window.reinoPwaRequestInstall = function () {
+        if (!installPrompt) {
+            return false;
+        }
+        installPrompt.prompt();
+        return true;
+    };
+
+    document.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target || typeof target.closest !== 'function') {
+            return;
+        }
+        var link = target.closest('a[href^="download.html"]');
+        if (!link || !link.closest('.navbar-nav')) {
+            return;
+        }
+        if (window.reinoPwaRequestInstall()) {
+            event.preventDefault();
+        }
+    });
+
     function revealHint(text) {
         if (!pageCtaHint) {
             return;
