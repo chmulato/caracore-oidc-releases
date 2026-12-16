@@ -4,8 +4,8 @@
 (function () {
     'use strict';
 
-    var COPYRIGHT = '© 2025–2026 Cara Core Informática — gratuito para pessoas físicas, uso pessoal e estudo.';
-    var SUPPLIER = 'Cara Core Informática · CNPJ 23.969.028/0001-37 · Campo Largo/PR · o endereço completo é informado na confirmação do atendimento · suporte@caracore.com.br · +55 41 9 9909-7797 · +55 41 9 9896-4818';
+    var COPYRIGHT = '© 2025–2026 Caracol Lab Escola e Aprendizado — gratuito para pessoas físicas, uso pessoal e estudo.';
+    var SUPPLIER = 'Caracol Lab Escola e Aprendizado · marca educacional de Cara Core Informática · CNPJ 23.969.028/0001-37 · Campo Largo/PR · o endereço completo é informado na confirmação do atendimento · suporte@caracore.com.br · +55 41 9 9909-7797 · +55 41 9 9896-4818';
 
     function ensureParagraph(footer, className, text) {
         if (footer.querySelector('.' + className)) return null;

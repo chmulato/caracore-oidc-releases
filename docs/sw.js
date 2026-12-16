@@ -6,7 +6,7 @@
  */
 'use strict';
 
-var CACHE_NAME = 'reino-oidc-pwa-v12';
+var CACHE_NAME = 'reino-oidc-pwa-v13';
 
 var SHELL_ASSETS = [
   './',
@@ -103,7 +103,10 @@ var SHELL_ASSETS = [
   './docs/img/personagem-rex-token.webp',
   './docs/img/personagem-rex-token-mobile.webp',
   './docs/img/personagem-seraph-resource.webp',
-  './docs/img/personagem-seraph-resource-mobile.webp'
+  './docs/img/personagem-seraph-resource-mobile.webp',
+  './docs/img/personagem-grupo.webp',
+  './docs/img/personagem-grupo-mobile.webp',
+  './assets/img/caracol-lab-logo.svg'
 ];
 
 function isDynamicRoute(url) {

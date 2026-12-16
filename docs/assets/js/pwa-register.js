@@ -258,6 +258,25 @@
 
         navigator.serviceWorker.addEventListener('controllerchange', reloadForNewWorker);
 
+        /* Verificacao periodica de atualizacao do Service Worker apenas na web.
+           No app desktop (127.0.0.1/localhost) o conteudo e local e nao ha
+           o que re-buscar; mantem-se a operacao 100% offline/self-contida e
+           as rotas dinamicas /__reino* seguem fora do cache (ver sw.js). */
+        var appHost = window.location.hostname;
+        var isLocalApp = appHost === '127.0.0.1' || appHost === 'localhost' || appHost === '::1' || window.__REINO_OIDC_LOCAL_STATE__;
+        if (!isLocalApp) {
+            setInterval(function () {
+                if (document.visibilityState !== 'visible') {
+                    return;
+                }
+                navigator.serviceWorker.getRegistration().then(function (reg) {
+                    if (reg) {
+                        reg.update().catch(function () { /* silencioso: sem rede */ });
+                    }
+                }).catch(function () { /* sem registration */ });
+            }, 60 * 60 * 1000);
+        }
+
         var deferredPrompt = null;
         window.addEventListener('beforeinstallprompt', function (event) {
             event.preventDefault();
