@@ -1,12 +1,14 @@
 /* Reino OIDC v2 — Service Worker local-first completo.
- * Pré-cacheia todas as páginas, CSS, JS, ícones e imagens do produto para que o
- * Reino OIDC abra e opere em modo avião desde o primeiro carregamento.
- * A gravação é asset a asset: uma falha isolada não cancela a instalação.
- * Rotas dinâmicas /__reino* (health, estado, licença) nunca são interceptadas.
+ * Pré-cacheia a casca offline do produto: as páginas HTML, os CSS (produto,
+ * Bootstrap e institucionais Caracol Lab), os JS, o manifest, os ícones e as
+ * imagens (produto e docs/img). Assim o Reino OIDC abre e opera em modo avião
+ * desde o primeiro carregamento. A gravação é asset a asset: uma falha isolada
+ * não cancela a instalação. Rotas dinâmicas /__reino* (health, estado, licença)
+ * nunca são interceptadas.
  */
 'use strict';
 
-var CACHE_NAME = 'reino-oidc-pwa-v15';
+var CACHE_NAME = 'reino-oidc-pwa-v16';
 
 var SHELL_ASSETS = [
   './',
@@ -35,6 +37,12 @@ var SHELL_ASSETS = [
   './upgrade-trono.html',
   './manifest.webmanifest',
   './assets/vendor/bootstrap/css/bootstrap.min.css',
+  './assets/caracore-core-typography.css',
+  './assets/caracore-institutional-components.css',
+  './assets/caracore-institutional-theme.css',
+  './assets/evolution-status/evolution-status.css',
+  './assets/css/loja.css',
+  './assets/css/natal-2026.css',
   './assets/css/pwa.css',
   './assets/css/reino-image-explorer.css',
   './assets/css/reino-responsive.css',
@@ -47,6 +55,7 @@ var SHELL_ASSETS = [
   './assets/js/game-engine.js',
   './assets/js/historia-progress.js',
   './assets/js/licenca.js',
+  './assets/js/loja.js',
   './assets/js/progress-storage.js',
   './assets/js/pwa-register.js',
   './assets/js/qrcode.min.js',
@@ -61,6 +70,7 @@ var SHELL_ASSETS = [
   './assets/img/icons/icon-512.png',
   './assets/img/icons/icon-maskable-512.png',
   './assets/img/icons/apple-touch-icon-180.png',
+  './assets/images/historia-1600.webp',
   './assets/images/imagem_conclusao-1600.webp',
   './assets/images/imagem_conclusao-800.webp',
   './assets/images/imagem_parte_i-1600.webp',
