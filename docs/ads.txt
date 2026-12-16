@@ -1,2 +1,1 @@
-# TODO(Frete C): trocar pelo Publisher ID real do Google AdSense antes de ativar publicidade.
 # Reino OIDC / Caracol Lab Escola e Aprendizado — monetizacao discreta, nunca no fluxo de estudo.
