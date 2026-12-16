@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /mirror-delivery.html
+Disallow: /404.html
+Disallow: /acesso_negado.html
+
+Sitemap: https://oidc.caracore.com.br/sitemap.xml

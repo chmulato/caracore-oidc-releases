@@ -6,7 +6,7 @@
  */
 'use strict';
 
-var CACHE_NAME = 'reino-oidc-pwa-v13';
+var CACHE_NAME = 'reino-oidc-pwa-v14';
 
 var SHELL_ASSETS = [
   './',
@@ -14,7 +14,10 @@ var SHELL_ASSETS = [
   './acesso_negado.html',
   './aprendiz.html',
   './caminho_feliz.html',
+  './canal-feedback.html',
   './conclusao.html',
+  './conteudo-free.html',
+  './download.html',
   './explorar-imagem.html',
   './glossario.html',
   './historia_p1.html',
@@ -24,6 +27,7 @@ var SHELL_ASSETS = [
   './licenca-uso.html',
   './mapa_evolucao.html',
   './mapas.html',
+  './mirror-delivery.html',
   './mundo_do_conhecimento.html',
   './personagens.html',
   './politica-privacidade.html',

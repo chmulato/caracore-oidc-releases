@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.google-analytics.com https://adservice.google.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://pagead2.googlesyndication.com https://securepubads.g.doubleclick.net https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com; frame-src https://adservice.google.com https://tpc.googlesyndication.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Glossário - Reino OIDC</title>
@@ -21,6 +21,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Reino OIDC">
     <link rel="stylesheet" href="assets/css/pwa.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Organization","name":"Caracol Lab Escola e Aprendizado","alternateName":"Caracol Lab","url":"https://oidc.caracore.com.br/","logo":"https://oidc.caracore.com.br/assets/img/caracol-lab-logo.svg","brand":{"@type":"Brand","name":"Caracol Lab Escola e Aprendizado"},"parentOrganization":{"@type":"Organization","name":"Cara Core Informática","identifier":"CNPJ 23.969.028/0001-37","address":{"@type":"PostalAddress","addressLocality":"Campo Largo","addressRegion":"PR","addressCountry":"BR"}},"publisher":{"@type":"Organization","name":"Cara Core Informática"}}
+    </script>
 </head>
 <body class="page-glossario cc-i-page">
     <nav class="navbar navbar-expand-lg navbar-dark reino-site-nav sticky-top bg-primary">
@@ -895,5 +898,6 @@ grant_type=refresh_token&refresh_token=abc123</code></pre>
     <script src="assets/js/footer-propriedade.js"></script>
     <script src="assets/js/pwa-register.js" defer></script>
     <script src="assets/js/loja.js"></script>
+    <div class="reino-ad-slot" role="complementary" aria-label="Publicidade" data-reino-ad-slot hidden><!-- TODO(Frete C): ligar tag AdSense com o publisher de ads.txt; manter fora do fluxo de estudo --></div>
 </body>
 </html>
