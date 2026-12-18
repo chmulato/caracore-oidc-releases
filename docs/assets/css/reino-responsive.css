@@ -266,7 +266,16 @@ body.super-trunfo .attr-buttons {
     font-family: var(--reino-font-display) !important;
 }
 
-/* ---------- Navegação (mobile + tablet: menu sanduíche até 991px) ---------- */
+/* ---------- Navegação (mobile + tablet: menu sanduíche até 991.98px) ----------
+ * Critério do navbar-expand (documentado em P5/P7):
+ *   - A OFICINA (apps/v2/site) escreve a barra com `navbar-expand-xl`;
+ *   - ao publicar na VITRINE, o sync reescreve para `navbar-expand-lg`
+ *     (scripts/sync_v2_app_to_store.py: "navbar-expand-xl" -> "navbar-expand-lg");
+ *   - esta base responsiva é escrita em torno do `lg` do Bootstrap: a barra
+ *     colapsa em menu sanduíche abaixo de 991.98px e expande a partir de 992px.
+ * As regras abaixo usam exatamente 991.98px / 992px (sem a folga "992px" e
+ * "768px" das faixas legadas) para casar com os pontos do Bootstrap.
+ */
 .navbar.reino-site-nav,
 .navbar.reino-nav-super-trunfo.reino-site-nav {
     position: sticky;

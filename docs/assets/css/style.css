@@ -367,12 +367,12 @@ img.reino-img-fallback {
     color: var(--reino-deep);
 }
 
-@media (max-width: 992px) {
+@media (max-width: 991.98px) {
     h1 { font-size: 1.8rem; }
     h2 { font-size: 1.5rem; }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
     body {
         font-size: 0.95rem;
     }
@@ -401,7 +401,7 @@ img.reino-img-fallback {
 }
 
 /* Ajustes finos: Mundo do Conhecimento */
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
     .page-mundo-conhecimento .accordion-button {
         font-size: 0.95rem;
         line-height: 1.35;
@@ -424,7 +424,7 @@ img.reino-img-fallback {
 }
 
 /* Ajustes finos: Caminho Feliz */
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
     .page-caminho-feliz .display-4 {
         font-size: 1.75rem;
     }

@@ -1406,7 +1406,7 @@ body.reino-soberano .trunfo-card.pergaminho-pix {
 .btn-arena:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* ----- Responsivo ----- */
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
     .trunfo-card { width: 160px; min-height: 260px; padding-bottom: 40px; }
     .attr-buttons { justify-content: center; }
     .empowerment-banner p { font-size: 1rem; }
@@ -1432,7 +1432,7 @@ body.reino-soberano .trunfo-card.pergaminho-pix {
     }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 575.98px) {
     .reino-header-super-trunfo .reino-title { font-size: 1.2rem; }
     .reino-header-super-trunfo .reino-subtitle { font-size: 0.85rem; }
     .trunfo-card { width: min(100%, 170px); }

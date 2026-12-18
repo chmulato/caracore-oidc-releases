@@ -38,6 +38,30 @@ footer {
     }
 }
 
+/* ---- Piso de toque >=44px (P5/P7) ----
+   Vale na faixa em que a navegacao do Reino colapsa (<=991.98px = Bootstrap lg).
+   Fica fora do bloco de empilhamento de 767.98px para alcancar o tablet, e mora
+   no pwa.css — unico CSS comum as cinco paginas da loja que nao carregam
+   reino-responsive.css (download, canal-feedback, licenca-uso, explorar-imagem,
+   upgrade-trono). Nao mexe no desktop (>=992px), onde o layout permanece igual. */
+@media (max-width: 991.98px) {
+    .btn,
+    a.btn,
+    .form-control,
+    .form-select,
+    .nav-link,
+    .navbar-toggler,
+    .dropdown-item,
+    .accordion-button {
+        min-height: 44px;
+    }
+
+    .navbar-toggler,
+    .pagination .page-link {
+        min-width: 44px;
+    }
+}
+
 /* Indicador de rede (Online / Modo Offline Local): pílula discreta no canto
    inferior direito, acima da barra de gestos. */
 .reino-pwa-status {
@@ -182,8 +206,8 @@ th,
     margin: 0.5rem 0 0;
 }
 
-/* ---- Mobile-first: abaixo de 768px o layout empilha; acima, nada muda ---- */
-@media (max-width: 768px) {
+/* ---- Mobile-first: abaixo de 767.98px o layout empilha; acima, nada muda ---- */
+@media (max-width: 767.98px) {
     .navbar-brand,
     .nav-link,
     .btn,
