@@ -133,10 +133,10 @@
     var pageCta = null;
     var pageCtaHint = null;
 
-    /* Gancho publico: o item Download do menu da vitrine e absoluto, apontando
-       para a central de downloads (https://download.caracore.com.br/download.html).
-       Com o beforeinstallprompt guardado o clique dispara a instalacao local e
-       segura a navegacao; sem ele o clique segue para a central de downloads. */
+    /* Gancho publico: o item Download do menu (relativo na oficina e absoluto
+       na vitrine, apontando para a central de downloads) dispara a instalacao
+       local quando o navegador guardou o beforeinstallprompt; sem ele o clique
+       segue para a secao #instalacao-pwa, que traz as instrucoes de fallback. */
     window.reinoPwaRequestInstall = function () {
         if (!installPrompt) {
             return false;
@@ -185,7 +185,7 @@
         revealHint('Abra pelo icone na tela inicial. O conteudo ja esta guardado no aparelho e abre sem internet.');
     }
 
-    /* Paginas sem o botao no HTML (as 21 restantes) seguem so com o banner flutuante. */
+    /* Paginas sem o botao no HTML (as 18 restantes) seguem so com o banner flutuante. */
     function setupPageCta() {
         var cta = document.getElementById('reino-pwa-cta');
         if (!cta || cta.reinoPwaCtaReady) {

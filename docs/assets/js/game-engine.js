@@ -116,29 +116,64 @@
         }
     }
 
-    function hasFullLearningContent() {
+    /**
+     * Limpa o registro de uma parte da história (P3/P4 — "refazer parte").
+     * Usa a mesma abstração de set(): passa por ReinoOIDCProgress.clear quando a
+     * página carrega progress-storage.js; caso contrário, remove direto do localStorage.
+     */
+    function clearStoryPart(part) {
+        var key = part === 1 ? STORAGE_STORY_P1 : part === 2 ? STORAGE_STORY_P2 : STORAGE_STORY_P3;
+        if (window.ReinoOIDCProgress && typeof window.ReinoOIDCProgress.clear === 'function') {
+            return window.ReinoOIDCProgress.clear(key);
+        }
+        try { localStorage.removeItem(key); } catch (e) {}
+        return Promise.resolve(true);
+    }
+
+    /** Primeira parte ainda não concluída (1..3); 4 = todas feitas, hora da conclusão. */
+    function getFirstUnfinishedPart() {
+        for (var p = 1; p <= 3; p++) { if (!getStoryPartDone(p)) return p; }
+        return 4;
+    }
+
+    /**
+     * Direito de acesso da Edição Free: todo o conteúdo educativo é estudável
+     * sem login e sem chave. É um REQUISITO de acesso (sem ele, a Era 3 fica fora
+     * do alcance) — não confere Premium nem revela cartas por si só. A revelação
+     * das CARTAS por progresso é governada à parte por unlockEraCardsByStory().
+     */
+    function hasFreeCurriculum() {
         var config = window.REINO_OIDC_CONFIG || {};
         return config.unlockAllLearningContent === true;
     }
 
-    /** Retorna a era máxima desbloqueada (1, 2 ou 3). */
+    /**
+     * Progressão por Era (1 → 2 → 3): a Era 3 exige concluir as Partes 1 e 2 da
+     * história E ter o direito de acesso ao currículo gratuito (sem login/chave).
+     * Nunca depende de licença nem do módulo Premium. A trava/brinde que revela as
+     * CARTAS por progresso é controlada à parte por unlockEraCardsByStory().
+     */
     function getCurrentEra() {
-        if (getStoryPartDone(1) && getStoryPartDone(2) && hasFullLearningContent()) return 3;
+        if (getStoryPartDone(1) && getStoryPartDone(2) && hasFreeCurriculum()) return 3;
         if (getStoryPartDone(1)) return 2;
         return 1;
     }
 
     function isEraUnlocked(era) {
-        var current = getCurrentEra();
-        if (era <= current) return true;
-        if (era === 2) return getStoryPartDone(1);
-        if (era === 3) return getStoryPartDone(1) && getStoryPartDone(2) && hasFullLearningContent();
-        return false;
+        return era <= getCurrentEra();
     }
 
+    /**
+     * Cartas liberadas no Super Trunfo = trilha percorrida na história.
+     * A Era 3 é o brinde que se revela ao concluir as Partes 1 e 2 — por
+     * progresso, não por chave/pagamento. hasFreeCurriculum() apenas garante
+     * que nada exige login para estudar.
+     */
     function getUnlockedCharacterIds() {
         var ids = [];
-        if (hasFullLearningContent()) {
+        var config = window.REINO_OIDC_CONFIG || {};
+        // Alavanca explícita da trava/brinde: desligada libera tudo desde o início.
+        if (config.unlockEraCardsByStory === false) {
             [1, 2, 3].forEach(function (era) {
                 ids = ids.concat(ERA_CHARACTER_IDS[era] || []);
             });
@@ -146,7 +181,7 @@
         }
         var era = getCurrentEra();
         for (var e = 1; e <= era; e++) {
-            if (e < 3) ids = ids.concat(ERA_CHARACTER_IDS[e] || []);
+            ids = ids.concat(ERA_CHARACTER_IDS[e] || []);
         }
         return ids;
     }
@@ -183,6 +218,7 @@
         CHARACTER_ERA: CHARACTER_ERA,
         ERA_CHARACTER_IDS: ERA_CHARACTER_IDS,
         getCurrentEra: getCurrentEra,
+        hasFreeCurriculum: hasFreeCurriculum,
         getNarrativaEra: getNarrativaEra,
         getFocoTecnicoEra: getFocoTecnicoEra,
         isEraUnlocked: isEraUnlocked,
@@ -190,6 +226,8 @@
         getCharacterEra: getCharacterEra,
         getStoryPartDone: getStoryPartDone,
         setStoryPartDone: setStoryPartDone,
+        clearStoryPart: clearStoryPart,
+        getFirstUnfinishedPart: getFirstUnfinishedPart,
         getDeviaTransitionText: getDeviaTransitionText,
         isIntegradoraSuprema: isIntegradoraSuprema,
         getTimelineState: getTimelineState

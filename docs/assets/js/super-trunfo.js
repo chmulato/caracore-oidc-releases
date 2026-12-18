@@ -225,6 +225,18 @@
     /**
      * Renderiza uma carta dos baralhos gratuitos.
      */
+    /**
+     * Critério de liberação por Era, explícito na carta bloqueada. A trava é um
+     * brinde por progresso da história — nunca um paywall: estudar é gratuito,
+     * sem login nem chave.
+     */
+    function eraLockMessage(era) {
+        var free = 'Conteúdo gratuito, sem login nem chave.';
+        if (era === 2) return 'Brinde da Era 2: conclua a Parte 1 da história para liberar esta carta. ' + free;
+        if (era === 3) return 'Brinde da Era 3: conclua as Partes 1 e 2 da história para liberar esta carta. ' + free;
+        return 'Conclua a parte anterior da história para liberar esta carta. ' + free;
+    }
+
     function renderCard(card, container, isMachine) {
         if (!card) return;
         var extraDeck = (card.deckId >= 3 || card.elite) && (card.deckId !== undefined || card.elite);
@@ -251,8 +263,7 @@
                 div.innerHTML += attrBarHtml(key, card[key] != null ? card[key] : 0);
             });
         } else {
-            var lockMessage = 'Conclua a parte anterior da história para liberar esta carta.';
-            div.innerHTML += '<p class="card-desbloqueie">' + escapeHtml(lockMessage) + '</p>';
+            div.innerHTML += '<p class="card-desbloqueie">' + escapeHtml(eraLockMessage(card.era)) + '</p>';
         }
         div.innerHTML += flavorHtml + deviaTransitionHtml;
         if (card.reinoDeck && card.era && typeof window.ReinoEras !== 'undefined') {

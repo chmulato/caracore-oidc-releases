@@ -446,6 +446,150 @@ function allPathsCompleted() {
     return gameState.completedPaths.length === 3;
 }
 
+// ----- P2: Avaliação de Compreensão — certificação honesta, offline-first -----
+(function () {
+    var PASS_PERCENT = 70;
+    var KEY = 'reino_oidc_quiz_v1';
+    var QUESTIONS = [
+        { id: 'q1', era: 1, prompt: 'No Reino OIDC, o que a Lady OAuth (OAuth 2.1) controla?', options: ['A sua identidade: quem exatamente você é', 'A autorização: o que você pode acessar', 'A velocidade da conexão', 'O seu nome de usuário'], correct: 1 },
+        { id: 'q2', era: 1, prompt: 'Por que uma senha compartilhada é perigosa?', options: ['Porque quem tem a senha age como você, sem escopo nem revogação', 'Porque senhas longas são lentas', 'Porque só funcionam offline', 'Porque não têm números'], correct: 0 },
+        { id: 'q3', era: 1, prompt: 'Um token de acesso representa...', options: ['A senha original do usuário', 'Uma permissão temporária e limitada', 'Um e-mail de confirmação', 'Um comprovante de endereço'], correct: 1 },
+        { id: 'q4', era: 2, prompt: 'O ID Token (JWT) do Lord OIDC prova...', options: ['Quem você é (autenticação)', 'O saldo da conta', 'A cor do navegador', 'O tamanho do arquivo'], correct: 0 },
+        { id: 'q5', era: 2, prompt: 'OpenID Connect é melhor descrito como...', options: ['Uma camada de identidade construída sobre o OAuth', 'Um banco de dados de senhas', 'Um programa de edição', 'Um formato de imagem'], correct: 0 },
+        { id: 'q6', era: 2, prompt: 'O PKCE (Pixie PKCE) protege principalmente...', options: ['Clientes públicos contra interceptação do código de autorização', 'O teclado do usuário', 'A impressora da rede', 'Sommente sites em inglês'], correct: 0 },
+        { id: 'q7', era: 3, prompt: 'O Access Token (Ace Token) é usado para...', options: ['Acessar recursos protegidos por tempo limitado', 'Enviar e marketing', 'Formatar o disco', 'Definir o idioma'], correct: 0 },
+        { id: 'q8', era: 3, prompt: 'O Refresh Token (Rex Token) permite...', options: ['Renovar o access token sem nova autenticação', 'Apagar o banco de dados', 'Reiniciar o roteador', 'Trocar a cor do tema'], correct: 0 },
+        { id: 'q9', era: 3, prompt: 'A Seraph Resource (servidor de API) deve...', options: ['Validar o token e liberar dados só a portador válido', 'Aceitar qualquer requisição', 'Guardar a senha de todos', 'Desligar sem conferir nada'], correct: 0 },
+        { id: 'q10', era: 3, prompt: 'A assinatura de um token garante...', options: ['Integridade e autenticidade do conteúdo', 'Que a senha é forte', 'Que a página é colorida', 'Que não há internet'], correct: 0 }
+    ];
+    var ERA_LABEL = {
+        1: 'Parte I — A Era das Senhas (Lady OAuth: delegação e autorização)',
+        2: 'Parte II — A Era da Confiança (Lord OIDC: ID Token e PKCE)',
+        3: 'Parte III — A Nova Ordem Digital (Access/Refresh, Seraph e Devia)'
+    };
+
+    function grade(answers) {
+        answers = answers || {};
+        var correct = 0;
+        var byEra = { 1: { correct: 0, total: 0 }, 2: { correct: 0, total: 0 }, 3: { correct: 0, total: 0 } };
+        QUESTIONS.forEach(function (q) {
+            byEra[q.era].total += 1;
+            if (answers[q.id] === q.correct) { correct += 1; byEra[q.era].correct += 1; }
+        });
+        var total = QUESTIONS.length;
+        var percent = total ? Math.round((correct / total) * 100) : 0;
+        var passed = total > 0 && percent >= PASS_PERCENT;
+        var weakEras = [1, 2, 3].filter(function (e) {
+            return byEra[e].total > 0 && (byEra[e].correct / byEra[e].total) < 0.5;
+        });
+        return { correct: correct, total: total, percent: percent, passed: passed, byEra: byEra, weakEras: weakEras };
+    }
+
+    function reviewAdvice(result) {
+        if (!result || !result.weakEras || !result.weakEras.length) return '';
+        return 'Recomendamos revisar: ' + result.weakEras.map(function (e) { return ERA_LABEL[e]; }).join(' · ') + '.';
+    }
+
+    function saveResult(result) {
+        var payload = { correct: result.correct, total: result.total, percent: result.percent, passed: result.passed, byEra: result.byEra, ts: Date.now() };
+        try { localStorage.setItem(KEY, JSON.stringify(payload)); } catch (e) {}
+        return result;
+    }
+
+    function loadResult() {
+        try {
+            var raw = localStorage.getItem(KEY);
+            if (!raw) return null;
+            var d = JSON.parse(raw);
+            if (!d || typeof d.passed !== 'boolean' || typeof d.percent !== 'number') return null;
+            return d;
+        } catch (e) { return null; }
+    }
+
+    function clearResult() { try { localStorage.removeItem(KEY); } catch (e) {} }
+    function isCertified() { var r = loadResult(); return !!(r && r.passed === true); }
+
+    function assessmentHTML() {
+        var form = QUESTIONS.map(function (q, i) {
+            var opts = q.options.map(function (o, oi) {
+                return '<div class="form-check"><input class="form-check-input" type="radio" name="' + q.id + '" id="' + q.id + '_' + oi + '" value="' + oi + '"><label class="form-check-label" for="' + q.id + '_' + oi + '">' + o + '</label></div>';
+            }).join('');
+            return '<fieldset class="mb-3"><legend class="h6">' + (i + 1) + '. ' + q.prompt + '</legend>' + opts + '</fieldset>';
+        }).join('');
+        return '<div class="card mt-3"><div class="card-header bg-primary text-white"><h4 class="mb-0">📝 Avaliação de Compreensão</h4></div>' +
+            '<div class="card-body"><p class="text-muted">Nota mínima para o certificado: <strong>' + PASS_PERCENT + '%</strong>. Estudar é gratuito e sem login; o certificado exige acertar a avaliação.</p>' +
+            '<form id="reino-quiz-form">' + form + '<button type="submit" class="btn btn-success">Enviar avaliação</button></form>' +
+            '<div id="reino-quiz-result" class="mt-3"></div></div></div>';
+    }
+
+    function showResult(host, result) {
+        var out = host.querySelector('#reino-quiz-result');
+        if (!out) return;
+        var line = result.passed ? '✅ Aprovado.' : '⚠️ Abaixo do corte de ' + PASS_PERCENT + '%.';
+        var perEra = [1, 2, 3].map(function (e) { return 'Era ' + e + ': ' + result.byEra[e].correct + '/' + result.byEra[e].total; }).join(' · ');
+        var advice = result.passed ? '' : '<div class="alert alert-warning mt-2">' + (reviewAdvice(result) || 'Revise as partes da história e refaça a avaliação.') + '</div>';
+        out.innerHTML = '<p><strong>Resultado:</strong> ' + result.correct + '/' + result.total + ' (' + result.percent + '%). ' + line + '</p>' +
+            '<p class="small text-muted mb-0">' + perEra + '</p>' + advice +
+            '<p class="mt-2 mb-0"><button type="button" class="btn btn-outline-secondary btn-sm" data-quiz-action="retry">🔄 Refazer avaliação</button></p>';
+        var retry = out.querySelector('[data-quiz-action="retry"]');
+        if (retry) retry.addEventListener('click', function () { clearResult(); rerenderCompletion(); });
+    }
+
+    function rerenderCompletion() {
+        if (typeof showPathCompletion !== 'function') return;
+        var pathData = (typeof flashcardData !== 'undefined' && gameState.currentPath) ? flashcardData[gameState.currentPath] : null;
+        showPathCompletion(pathData || { title: 'Academia', nextPath: null });
+    }
+
+    function mount(host) {
+        if (!host) return;
+        host.innerHTML = assessmentHTML();
+        var form = host.querySelector('#reino-quiz-form');
+        if (!form) return;
+        form.addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            var answers = {};
+            QUESTIONS.forEach(function (q) {
+                var checked = host.querySelector('input[name="' + q.id + '"]:checked');
+                if (checked) answers[q.id] = parseInt(checked.value, 10);
+            });
+            var result = grade(answers);
+            saveResult(result);
+            if (result.passed) rerenderCompletion();
+            else showResult(host, result);
+        });
+    }
+
+    window.ReinoQuiz = {
+        PASS_PERCENT: PASS_PERCENT,
+        KEY: KEY,
+        QUESTIONS: QUESTIONS,
+        ERA_LABEL: ERA_LABEL,
+        grade: grade,
+        reviewAdvice: reviewAdvice,
+        saveResult: saveResult,
+        loadResult: loadResult,
+        clearResult: clearResult,
+        isCertified: isCertified,
+        assessmentHTML: assessmentHTML,
+        mount: mount
+    };
+})();
+
+/** Resumo honesto do desempenho, exibido no certificado quando existe avaliação aprovada. */
+function quizRecapHtml() {
+    if (!window.ReinoQuiz || typeof window.ReinoQuiz.loadResult !== 'function') return '';
+    var r = window.ReinoQuiz.loadResult();
+    if (!r || r.passed !== true) return '';
+    var be = r.byEra || {};
+    var parts = [1, 2, 3].map(function (e) {
+        var x = be[e];
+        return x && x.total ? ('Era ' + e + ': ' + x.correct + '/' + x.total) : null;
+    }).filter(Boolean).join(' · ');
+    return '<p class="mb-0 small mt-2">✅ Avaliação de Compreensão aprovada: ' + r.correct + '/' + r.total +
+        ' (' + r.percent + '%).' + (parts ? ' Por Era — ' + parts + '.' : '') + '</p>';
+}
+
 // Função para embaralhar array (Fisher-Yates shuffle)
 function shuffleArray(array) {
     const shuffled = [...array];
@@ -588,9 +732,9 @@ function showPathCompletion(pathData) {
     document.getElementById('flashcardInterface').classList.add('d-none');
     
     let completionHTML = '';
-    
-    if (allPathsCompleted()) {
-        // Todos os caminhos completados - Grande premiação final
+
+    if (allPathsCompleted() && window.ReinoQuiz && window.ReinoQuiz.isCertified()) {
+        // Caminhos concluídos + Avaliação de Compreensão aprovada - certificado real
         completionHTML = `
             <div class="card shadow-lg border-0">
                 <div class="card-header text-white text-center" style="background: linear-gradient(45deg, #FFD700, #FFA500, #FF6B6B); padding: 2rem;">
@@ -605,6 +749,7 @@ function showPathCompletion(pathData) {
                                 <p class="lead mb-0">Você dominou TODOS os aspectos do OAuth 2.1 e OpenID Connect!</p>
                                 <hr style="border-color: rgba(255,255,255,0.3);">
                                 <p class="mb-0">🎓 <strong>Status Oficial:</strong> ESPECIALISTA CERTIFICADO EM REINO OIDC</p>
+                                ${quizRecapHtml()}
                             </div>
                         </div>
                     </div>
@@ -679,6 +824,23 @@ function showPathCompletion(pathData) {
                 </div>
             </div>
         `;
+    } else if (allPathsCompleted()) {
+        completionHTML = `
+            <div class="card shadow-lg border-0">
+                <div class="card-header text-center text-white" style="background: linear-gradient(45deg, #58a6ff, #8f6ed5); padding: 1.5rem;">
+                    <h2 class="mb-0">🎓 Jornada percorrida — falta a Avaliação</h2>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info border-0">
+                        Você concluiu os 3 caminhos de estudo — tudo gratuito, <strong>sem login e sem chave</strong>.
+                        O certificado <em>Especialista em Reino OIDC</em> exige aprovação na <strong>Avaliação de Compreensão</strong>
+                        com nota mínima de <strong>${(window.ReinoQuiz && window.ReinoQuiz.PASS_PERCENT) || 70}%</strong>.
+                        Nenhum título é concedido por simples rolagem de cards.
+                    </div>
+                    <div id="reino-quiz-mount"></div>
+                </div>
+            </div>
+        `;
     } else {
         // Caminho individual completado - Mensagens específicas por caminho
         const nextPath = pathData.nextPath;
@@ -716,7 +878,7 @@ function showPathCompletion(pathData) {
                     <h5 class="alert-heading">👑 PARABÉNS PELO DOMÍNIO DO ASSUNTO DO REINO OIDC!</h5>
                     <p class="mb-2">Você completou com maestria o <strong>Caminho do Mestre</strong> com todas as 20 perguntas randomizadas!</p>
                     <hr>
-                    <p class="mb-0">🎓 <strong>Status Final:</strong> MESTRE SUPREMO DO REINO OIDC!</p>
+                    <p class="mb-0">🎓 Caminho do Mestre concluído. Faça a <strong>Avaliação de Compreensão</strong> para obter o certificado.</p>
                 </div>`;
             bgColor = 'bg-danger';
         }
@@ -758,7 +920,7 @@ function showPathCompletion(pathData) {
             completionHTML += `
                     <div class="alert alert-gold border-0 shadow-sm" style="background: linear-gradient(45deg, #FFD700, #FFA500); color: #fff;">
                         <h5 class="alert-heading">🎯 Jornada Completa!</h5>
-                        <p class="mb-0">Você conquistou todos os segredos do Reino OIDC! Agora é um verdadeiro especialista em OAuth 2.1 e OpenID Connect.</p>
+                        <p class="mb-0">Você percorreu o Caminho do Mestre. O certificado de especialista é obtido na Academia, pela Avaliação de Compreensão (nota mínima 70%).</p>
                     </div>
                     <div class="row mt-4">
                         <div class="col-md-6">
@@ -798,6 +960,9 @@ function showPathCompletion(pathData) {
     
     document.getElementById('completionCard').innerHTML = completionHTML;
     document.getElementById('completionCard').classList.remove('d-none');
+
+    var quizMount = document.getElementById('reino-quiz-mount');
+    if (quizMount && window.ReinoQuiz) window.ReinoQuiz.mount(quizMount);
 }
 
 // Função para reiniciar caminho

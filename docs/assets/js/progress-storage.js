@@ -143,6 +143,20 @@
             });
         },
 
+        // Reset por parte (P3/P4 — "refazer parte"): zera o registro mantendo a
+        // mesma allow-list e o mesmo caminho de gravação do set(), para que o
+        // ".exe" persista o vazio no servidor local e o site no localStorage.
+        clear: function (key) {
+            if (key !== ACADEMY_KEY && STORY_KEYS.indexOf(key) === -1) {
+                throw new Error('Chave de progresso não permitida.');
+            }
+            if (!isDesktopApp && key !== ACADEMY_KEY) {
+                try { localStorage.removeItem(key); } catch (e) {}
+                return Promise.resolve(true);
+            }
+            return window.ReinoOIDCProgress.set(key, key === ACADEMY_KEY ? [] : false);
+        },
+
         ready: ready,
         reportError: reportError
     };
