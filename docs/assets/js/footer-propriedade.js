@@ -5,7 +5,7 @@
     'use strict';
 
     var COPYRIGHT = '© 2025–2026 Caracol Lab Escola e Aprendizado — gratuito para pessoas físicas, uso pessoal e estudo.';
-    var SUPPLIER = 'Caracol Lab Escola e Aprendizado · marca educacional de Cara Core Informática · CNPJ 23.969.028/0001-37 · Campo Largo/PR · suporte@caracore.com.br';
+    var SUPPLIER = 'Caracol Lab Escola e Aprendizado · marca educacional de Cara Core Informática · CNPJ 23.969.028/0001-37 · Campo Largo/PR · suporte por WhatsApp e Telegram · suporte@caracore.com.br';
 
     function ensureParagraph(footer, className, text) {
         if (footer.querySelector('.' + className)) return null;
