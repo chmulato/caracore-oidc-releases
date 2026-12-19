@@ -302,25 +302,34 @@ th,
     }
 }
 
-/* Frete B (Rodada 30): slot de publicidade discreta no rodape da VITRINE. Altura fixa
-   para evitar CLS quando a tag for ligada; oculto por padrao (nenhum anuncio carrega
-   ainda); fallback offline legivel. Sem efeito no app desktop (classe nao usada la). */
-.reino-ad-slot {
-    display: none;
+/* ── Reserva de anúncio · componente canônico PR/SC ────────────────────────────
+   Cartão estático de monetização futura: sem iframe, sem script de anúncio, com
+   o corredor regional visível no corpo do cartão (não em comentário). Pilha
+   tipográfica explícita (não herda a fonte da página) e opacity 1. */
+.cc-reserva {
     box-sizing: border-box;
-    min-height: 90px;
     max-width: 900px;
-    margin: 12px auto;
-    padding: 10px 14px;
-    border: 1px dashed #3d2a56;
-    border-radius: 8px;
-    color: #b9a8c8;
-    font-size: 0.8rem;
-    line-height: 1.3;
+    margin: 1.25rem auto 0;
+    padding: 0.9rem 1.1rem;
+    border: 1px dashed #64748b;
+    border-radius: 10px;
+    background: rgba(100, 116, 139, 0.07);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: #334155;
+    opacity: 1;
 }
-.reino-ad-slot[data-reino-ad-slot]:not([hidden]) {
-    display: block;
+.cc-reserva-rotulo {
+    margin: 0 0 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #334155;
 }
-.reino-ad-slot[data-ad-offline="true"]::after {
-    content: "Publicidade indisponivel offline.";
+.cc-reserva-corpo {
+    margin: 0;
+    color: #334155;
+}
+.cc-reserva-link {
+    color: #1d4ed8;
 }
