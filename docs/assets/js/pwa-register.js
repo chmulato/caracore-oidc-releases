@@ -66,7 +66,13 @@
         badge.id = 'reino-pwa-status';
         badge.setAttribute('role', 'status');
         badge.setAttribute('aria-live', 'polite');
-        document.body.appendChild(badge);
+        /* O badge entra antes do cartao .cc-reserva: ele fica como ultimo elemento util. */
+        var card = document.querySelector('.cc-reserva');
+        if (card && card.parentNode) {
+            card.parentNode.insertBefore(badge, card);
+        } else {
+            document.body.appendChild(badge);
+        }
 
         function render(online) {
             badge.textContent = online ? 'Online' : 'Modo Offline Local';
