@@ -8,7 +8,7 @@
  */
 'use strict';
 
-var CACHE_NAME = 'reino-oidc-pwa-v20';
+var CACHE_NAME = 'reino-oidc-pwa-v21';
 
 var SHELL_ASSETS = [
   './',
@@ -50,6 +50,7 @@ var SHELL_ASSETS = [
   './assets/css/super-trunfo.css',
   './assets/js/aprendiz.js',
   './assets/js/bootstrap.bundle.min.js',
+    './assets/js/cc-anuncio.js',
   './assets/js/explore-catalog.js',
   './assets/js/footer-propriedade.js',
   './assets/js/game-engine.js',
